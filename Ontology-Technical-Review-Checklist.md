@@ -82,4 +82,29 @@ It is beyond this short checklist to detail all the check sensible for ensuring 
 
 Class hierarchy testing can usually be done quite well by simple asking: "Is each member of a subset also a member of the superset?". For example, if the hierarchy has `<Mammal> rdfs:subClassOf <Animal>`, is every `<Mammal>` truly and `<Animal>` (yes)!
 
+## 7. Validate Class metadata
+Ensure that each class in the ontology is documented in a manner similar to the Concepts in a vocabulary, that is with a:
+
+* a class statement
+    * either `<...> rdf:type owl:Class ;` or `prefix:ClassName a owl:Class ;` 
+    * by convention, Class URIs ID parts start with a capital and use CamelCase, e.g. `.../LithodemicFeature`
+* subclass declarations
+    * if the class is a subclass of any other (they almost always are), then it should include `<...> rdfs:subClassOf <...> ;`
+    * it may be a sub class of multiple other classes
+* a name
+    * `skos:prefLabel` - and Classes conventionally use *proper* case (all words start with a capital)
+* a definition
+    * a `skos:definition`, if the class is defined in this ontology, as opposed to being reused from another ontology
+    * Aristotelian definitions are best: "A X is a type of Y that is.." e.g., for <Mammal> "A Mammal is an Animal that is characterized by a covering of hair on the skin and, in the female, milk-producing mammary glands for nourishing the young"
+
+e.g. (from the *GSQ Geological Administrative Features Ontology*)
+
+```
+geoaf:Permit rdf:type owl:Class ;
+    rdfs:subClassOf geoaf:AdministrativeFeature ;
+    skos:definition "Permits are a license granted over a spatial region within the State of Queensland. Permits govern the activities which can be conducted upon them. Activities include exploration, development, and extraction of a specific commodity or commodities."@en ;
+    skos:prefLabel "Permit" .
+```
+
+
 
