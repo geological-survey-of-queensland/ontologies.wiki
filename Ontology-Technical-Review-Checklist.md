@@ -100,10 +100,10 @@ Ensure that each class in the ontology is documented in a manner similar to the 
 e.g. (from the *GSQ Geological Administrative Features Ontology*)
 
 ```
-geoaf:Permit rdf:type owl:Class ;
+geoaf:Block rdf:type owl:Class ;
     rdfs:subClassOf geoaf:AdministrativeFeature ;
-    skos:definition "Permits are a license granted over a spatial region within the State of Queensland. Permits govern the activities which can be conducted upon them. Activities include exploration, development, and extraction of a specific commodity or commodities."@en ;
-    skos:prefLabel "Permit" .
+    skos:definition "A Block is an administrative division of the State of Queensland that is used for tenure management. A Block is defined as five minutes of latitude by five minutes of longitude. Blocks are grouped by 1:1,000,000 map sheet areas, the names of which provide the containing Blocks with a four letter prefix (e.g. Clermont 1:1,000,000 provides CLER). Each sheet area contains 3456 Blocks, with the Blocks numbered between 1 and 3456 inclusive. A Block is divided into 25 Sub-Blocks."@en ;
+    skos:prefLabel "Block" .
 ```
 
 
